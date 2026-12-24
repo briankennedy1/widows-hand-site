@@ -1,0 +1,6 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='340' height='62' viewBox='0 0 340 62'>
+    <g id='fan' stroke='#ffc94b' stroke-width='1.35' fill='none'>
+    <path d='M0 0L17 49M0 0L33 33M0 0L49 17M0 60Q8 47 17 49Q18 35 33 33Q35 18 49 17Q47 8 60 0'/>
+    <path d='M0 39Q5 31 11 32Q12 23 22 22Q23 12 32 11Q31 5 39 0M0 18Q2 14 5 15Q6 11 10 10Q11 6 15 5Q14 2 18 0'/>
+    <path fill='#ffc94b' d='M29 33L33 29L37 33L33 37ZM16 47L19 49L17 52L14 50ZM47 16L50 14L52 17L49 19Z'/></g>
+    <use href='#fan' transform='translate(340) scale(-1 1)'/></svg>
