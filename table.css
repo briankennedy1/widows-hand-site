@@ -815,17 +815,16 @@ footer {
 @media(max-width:370px){.join iframe{height:1120px}}
 
 .trailer {
-  width: min(94vw, 1280px, calc((96dvh - 3.5rem) * 16 / 9));
+  --close-size: 44px;
+  width: min(94vw, 1280px, calc((96dvh - var(--close-size) - .75rem) * 16 / 9));
   max-width: 96vw;
   max-height: 96dvh;
   margin: auto;
   color: var(--paper);
-  background: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 0.85rem;
+  background: transparent;
+  border: 0;
   padding: 0;
-  overflow: hidden;
-  box-shadow: 0 16px 80px #0009;
+  overflow: visible;
 }
 .trailer:not([open]) {
   display: none;
@@ -836,33 +835,27 @@ footer {
 html:has(.trailer[open]) {
   overflow: hidden;
 }
-.trailer-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 0.45rem 0 0.75rem;
-  height: 3.5rem;
-}
-.trailer-bar .beta-button {
-  font-size: 1rem;
-  padding-block: .35em;
-}
-.trailer-bar button {
+.trailer > button {
   color: var(--paper);
-  width: 44px;
-  height: 44px;
+  width: var(--close-size);
+  height: var(--close-size);
+  margin: .25rem 0 .5rem auto;
   display: grid;
   place-items: center;
+  background: #ffffff12;
   border-radius: 50%;
+  outline-offset: -3px;
 }
-.trailer-bar button:hover {
-  background: #ffffff17;
+.trailer > button:hover {
+  background: #ffffff26;
 }
 .trailer video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #090306;
+  border-radius: 0.85rem;
+  box-shadow: 0 0 0 1px var(--line), 0 16px 80px #0009;
 }
 @media (max-width: 530px), (min-width: 801px) and (max-width: 1060px) {
   .actions {
