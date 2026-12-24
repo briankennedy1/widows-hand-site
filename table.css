@@ -143,7 +143,7 @@ header::after {
 .actions,
 footer,
 .beta-button,
-.secondary,
+.trailer-link,
 .label {
   display: flex;
   align-items: center;
@@ -152,32 +152,30 @@ footer {
   justify-content: space-between;
 }
 .beta-button,
-.secondary {
+.trailer-link {
   justify-content: center;
   text-decoration: none;
-  font-weight: 700;
-  line-height: 1.15;
+  font: 700 clamp(1.4rem, 2vw, 1.8rem)/1.18 Baskerville, Georgia, serif;
+  letter-spacing: -.012em;
+  white-space: nowrap;
+  border-radius: 9px;
+  touch-action: manipulation;
 }
 /* Spider Career's printed red button and brass rim. */
 .beta-button {
   --gold: #ffca48;
   position: relative;
   color: #fff3d8;
-  font: 700 clamp(1.4rem, 2vw, 1.8rem)/1.18 Baskerville, Georgia, serif;
-  letter-spacing: -.012em;
   text-shadow: 0 2px #591014;
-  white-space: nowrap;
   width: fit-content;
   gap: .52em;
   padding: .46em .95em .46em .68em;
-  border-radius: 9px;
   border: 1.5px solid #16100c;
   background: url(paper.svg), linear-gradient(105deg, #891315, #b9161b 55%, #951016);
   box-shadow:
     inset 0 0 0 2px var(--gold), inset 0 0 0 3px #51110c,
     inset 0 0 0 4px #eb9e48, 0 2px #814311, 0 4px #16100c,
     0 8px 20px #10020780;
-  touch-action: manipulation;
 }
 .beta-button::before {
   content: "";
@@ -199,7 +197,8 @@ footer {
   color: white;
   filter: brightness(1.12);
 }
-.beta-button:active {
+.beta-button:active,
+.trailer-link:active {
   transform: translateY(2px);
 }
 .shine,
@@ -331,16 +330,23 @@ footer {
   margin-top: 1.4rem;
 }
 .actions {
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
   margin-top: 2rem;
 }
-.secondary {
-  border-bottom: 1px solid var(--line);
-  padding: 0.45rem 0;
-  font-size: 1rem;
+.trailer-link {
+  gap: .48em;
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  padding: .65em .95em;
   color: var(--paper);
+  background: #300e1ee6;
+  border: 2px solid var(--accent);
 }
-.secondary:hover {
+.trailer-link svg {
+  color: var(--accent);
+}
+.trailer-link:is(:hover, :focus-visible) {
+  background: #53162d;
   border-color: currentColor;
 }
 .hand {
@@ -620,9 +626,6 @@ footer {
   .join {
     gap: 4%;
   }
-  .actions {
-    gap: 1.2rem;
-  }
   .tabs {
     gap: 0.9rem;
   }
@@ -761,7 +764,6 @@ footer {
   }
 }
 @media (max-width: 380px) {
-  .secondary,
   .tabs button {
     font-size: 0.875rem;
   }
@@ -812,13 +814,6 @@ footer {
 }
 @media(max-width:370px){.join iframe{height:1120px}}
 
-.trailer-link {
-  gap: 0.5em;
-  white-space: nowrap;
-}
-.trailer-link svg {
-  color: var(--accent);
-}
 .trailer {
   width: min(94vw, 1280px, calc((96dvh - 3.5rem) * 16 / 9));
   max-width: 96vw;
@@ -869,15 +864,22 @@ html:has(.trailer[open]) {
   aspect-ratio: 16 / 9;
   background: #090306;
 }
-@media (max-width: 445px) {
+@media (max-width: 530px), (min-width: 801px) and (max-width: 1060px) {
   .actions {
-    gap: .9rem;
+    gap: 1.1rem;
     flex-direction: column;
+    align-items: stretch;
+    width: fit-content;
+  }
+}
+@media (max-width: 530px) {
+  .actions {
+    margin-inline: auto;
   }
   .beta-button {
     font-size: 1.55rem;
   }
   .trailer-link {
-    gap: .4rem;
+    font-size: 1.4rem;
   }
 }
